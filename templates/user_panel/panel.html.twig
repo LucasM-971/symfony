@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon compte{% endblock %}
+
+{% block body %}
+<style>
+	.panel { max-width: 520px; margin: 24px auto; padding: 16px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; }
+	.panel h1 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+	.row { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+	.row label { font-size: 14px; color: #374151; }
+	.row input { padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; }
+	.actions { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+	.btn { padding: 10px 12px; border-radius: 8px; border: 1px solid #111827; background: #111827; color: #fff; text-decoration: none; cursor: pointer; }
+	.btn-danger { border-color: #b91c1c; background: #b91c1c; }
+	.btn-link { border: 0; background: transparent; color: #111827; text-decoration: underline; padding: 0; }
+	.flash { padding: 10px 12px; border-radius: 8px; margin: 10px 0; }
+	.flash-success { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+	.flash-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+</style>
+
+<div class="panel">
+	<h1>Mon compte</h1>
+
+	{% for message in app.flashes('success') %}
+		<div class="flash flash-success">{{ message }}</div>
+	{% endfor %}
+	{% for message in app.flashes('error') %}
+		<div class="flash flash-error">{{ message }}</div>
+	{% endfor %}
+
+	<p style="margin: 0 0 12px; color:#374151;">
+		Connecté en tant que <strong>{{ app.user.userIdentifier }}</strong>
+	</p>
+
+	<form method="post" action="{{ path('app_user_panel_edit') }}">
+		<input type="hidden" name="_token" value="{{ csrf_token('user_panel_edit') }}">
+
+		<div class="row">
+			<label for="nom">Nom</label>
+			<input id="nom" name="nom" type="text" value="{{ app.user.nom|default('') }}" required>
+		</div>
+
+		<div class="row">
+			<label for="email">Email</label>
+			<input id="email" name="email" type="email" value="{{ app.user.email|default('') }}" required>
+		</div>
+
+		<div class="row">
+			<label for="plainPassword">Nouveau mot de passe (optionnel)</label>
+			<input id="plainPassword" name="plainPassword" type="password" autocomplete="new-password" placeholder="Laisse vide si tu ne changes pas">
+		</div>
+
+		<div class="actions">
+			<button class="btn" type="submit">Enregistrer</button>
+			<a class="btn-link" href="{{ path('app_logout') }}">Se déconnecter</a>
+		</div>
+	</form>
+
+	<hr style="margin: 18px 0; border: 0; border-top: 1px solid #e5e7eb;">
+
+	<form method="post" action="{{ path('app_user_panel_delete') }}" onsubmit="return confirm('Supprimer ton compte ? Cette action est définitive.');">
+		<input type="hidden" name="_token" value="{{ csrf_token('user_panel_delete') }}">
+		<button class="btn btn-danger" type="submit">Supprimer mon compte</button>
+	</form>
+</div>
+{% endblock %}
+

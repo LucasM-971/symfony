@@ -1,0 +1,146 @@
+{% extends "base.html.twig" %}
+
+{% block title %}Accueil
+{% endblock %}
+
+{% block body %}
+ <section class="about">
+        <div class="about-text">
+            <h2>YOUR PERSONAL BARBER SERVICE AT YOUR HOME</h2>
+            <p>
+                Nulla egestas sapien integer mi fermentum tellus tristique consequat pulvinar sagittis adipiscing egestas purus et mi tempus semper id vel prci eu magna in senectus sit eget justo
+            </p>
+
+            <ul>
+                <li>
+                    <h2>99<span style="color: #DEC7A6;">%</span></h2>
+                    <h3>CUSTOMER <br> SATISFACTION</h3>
+                </li>
+                <li>
+                    <h2>10<span style="color: #DEC7A6;">+</span></h2>
+                    <h3>YEARS <br>OF EXPERIENCE</h3>
+                </li>
+            </ul>
+        </div>
+
+        <div class="about-image">
+            <img src="{{ asset('img/Image.png') }}" alt="Barber Service">
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <h2>BROWSE OUR SERVICES</h2>
+        <p>Nulla egestas sapien integer mi fermentum tellus tristique consequat pulvinar sagittis adipiscing egestas purus et mi tempus semper id vel prci eu magna in senectus sit eget justo eget.</p>
+
+        <div class="services-card">
+            <ul>
+                <li onclick="Calendly.initPopupWidget({url: 'https://calendly.com/layseflo/new-meeting?hide_gdpr_banner=1'});return false;">
+                    <img src="{{ asset('img/Adult haircut img.png') }}" alt="Adult Haircut">
+                    <div class="service-content">
+                        <h3>Haircuts</h3>
+                        <p>From classic cuts to modern styles, our barbers are skilled in a variety of haircut techniques to suit your preferences.</p>
+                        <h3>30$</h3>
+                    </div>
+                </li>
+                
+                <li onclick="Calendly.initPopupWidget({url: 'https://calendly.com/layseflo/barbershop-clone?hide_gdpr_banner=1'});return false;">
+                    <img src="{{ asset('img/Barbershop.png') }}" alt="Barbershop Service">
+                    <div class="service-content">
+                        <h3>Shaves</h3>
+                        <p>Experience a smooth and refreshing shave with our expert barbers, who use high-quality products for a comfortable finish.</p>
+                        <h3>25$</h3>
+                    </div>
+                </li>
+                
+                <li onclick="window.location.href='/services/beard.html'">
+                    <img src="{{ asset('img/Beard trim img.png') }}" alt="Beard Trim">
+                    <div class="service-content">
+                        <h3>Beard Trims</h3>
+                        <p>Keep your beard looking sharp and well-groomed with our expert beard trimming and shaping services.</p>
+                        <h3>20$</h3>
+                    </div>
+                </li>
+                
+                <li onclick="Calendly.initPopupWidget({url: 'https://calendly.com/layseflo/barbershop-haircut-clone-2?hide_gdpr_banner=1'});return false;">
+                    <img src="{{ asset('img/Kids haircut img.png') }}" alt="Kids Haircut">
+                    <div class="service-content">
+                        <h3>Hair Coloring</h3>
+                        <p>Transform your look with our professional hair coloring services, tailored to your desired style.</p>
+                        <h3>50$</h3>
+                    </div>
+                </li>
+                
+                <li onclick="Calendly.initPopupWidget({url: 'https://calendly.com/layseflo/barbershop-haircut-clone?hide_gdpr_banner=1'});return false;">
+                    <img src="{{ asset('img/Scalp moisturizing img.png') }}" alt="Scalp Moisturizing">
+                    <div class="service-content">
+                        <h3>Kids' Cuts</h3>
+                        <p>Our friendly barbers specialize in kids' haircuts, ensuring a fun and comfortable experience for your little ones.</p>
+                        <h3>20$</h3>
+                    </div>
+                </li>
+                
+                <li onclick="Calendly.initPopupWidget({url: 'https://calendly.com/layseflo/barbershop-haircut-clone-1?hide_gdpr_banner=1'});return false;">
+                    <img src="{{ asset('img/scalp.png') }}" alt="Scalp Treatment">
+                    <div class="service-content">
+                        <h3>Senior Discounts</h3>
+                        <p>We offer special discounts for senior citizens, making our premium grooming services more accessible.</p>
+                        <h3>15$</h3>
+                    </div>
+                </li>
+            </ul>
+ 
+        </div>
+    </section>
+
+    <section class="why-choose-us">
+        <h2>WHY CHOOSE US?</h2>
+        <p>Nulla egestas sapien integer mi fermentum tellus tristique consequat pulvinar sagittis adipiscing egestas purus et mi tempus semper id vel prci eu magna in senectus sit eget justo eget.</p>
+        <ul>
+            <li>
+                <img src="{{ asset('img/licensed icon.png') }}" alt="Licensed">
+                <h1>Licensed and Insured</h1>
+            </li>
+            <li>
+                <img src="{{ asset('img/trusted icon.png') }}" alt="Trusted">
+                <h1>Experienced Barbers</h1>
+            </li>
+            <li>
+                <img src="{{ asset('img/masters icon.png') }}" alt="Masters">
+                <h1>Convenient Booking</h1>
+            </li>
+        </ul>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2>CONTACTEZ-NOUS</h2>
+        <p>Une question ? Un rendez-vous particulier ? Envoyez-nous un message !</p>
+
+        {% for message in app.flashes('success') %}
+            <div class="alert success">{{ message }}</div>
+        {% endfor %}
+
+        {% for message in app.flashes('error') %}
+            <div class="alert error">{{ message }}</div>
+        {% endfor %}
+
+        <form action="{{ path('app_contact') }}" method="post" class="contact-form">
+            <div class="form-group">
+                <input type="text" name="nom" placeholder="Votre nom *" required>
+            </div>
+            
+            <div class="form-group">
+                <input type="email" name="email" placeholder="Votre email *" required>
+            </div>
+            
+            
+            <div class="form-group">
+                <textarea name="message" placeholder="Votre message *" rows="5" required></textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit">Envoyer le message</button>
+        </form>
+    </section>
+
+    
+
+{% endblock %}

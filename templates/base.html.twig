@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>
+			{% block title %}Welcome!
+			{% endblock %}
+		</title>
+		<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+		{% block stylesheets %}
+			 <script src="https://cdn.tailwindcss.com"></script>
+		{% endblock %}
+
+		{% block javascripts %}
+			{% block importmap %}
+				{{ importmap('app') }}
+			{% endblock %}
+		{% endblock %}
+	</head>
+	<body>
+    <header>
+		<nav>
+			<ul>
+				<li><a href="#services">SERVICES</a></li>
+				<li><a href="{{ path('app_home') }}">ACCUEIL</a></li>
+				<li>
+					<a href="{{ app.user ? path('app_user_panel') : path('app_login') }}">MON COMPTE</a>
+				</li>
+				<li><a href="#contact">CONTACT</a></li>
+			</ul>
+		</nav>
+        <img src="{{ asset('img/Hero Header.png') }}" alt="Hero Header">
+        
+        <div class="header-text">
+            <h1>THE ULTIMATE CONVENIENCE FOR BUSY PEOPLE</h1>
+
+        </div>
+        
+
+    </header>
+
+
+		{% block body %}{% endblock %}
+
+  <footer id="footer">
+        <img src="{{ asset('img/Hero Footer.png') }}" alt="Hero Footer">
+        
+
+        
+        <div class="footer-text">
+            <h1>MAKE AN <br>APPOINTMENT</h1>
+            <p>Nulla egestas sapien integer mi fermentum tellus tristique consequat pulvinar sagittis adipiscing egestas purus et mi tempus semper id vel prci eu magna in senectus sit eget justo</p>
+        </div>
+
+        <img src="{{ asset('img/Maps.png') }}" alt="Maps">
+        
+        <nav>
+            <h4>Copyright © 2023 Barber Shop</h4>
+            <ul>
+                <li><a href="">Privacy Policy</a></li>
+                <li><a href="">Terms of Service</a></li>
+                <li><a href="">Contact Us</a></li>
+            </ul>
+        </nav>
+    </footer>
+	</body>
+</html>
